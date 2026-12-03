@@ -1,17 +1,34 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+import javafx.application.Application;
+import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
+import javafx.stage.Stage;
+import javafx.scene.control.Label;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+import static javafx.application.Application.launch;
+
+public class Main extends Application {
+    // stage e la classe che rappresenta la scheda
+    @Override
+    public void start(Stage stagePrimaria) {
+        //creo prima un contenuto (nodo)
+        Label testo = new Label("Grazie a Solazzo ho conesso un palazzo");
+
+        //poi creo il contenitore (layout)
+        StackPane root = new StackPane(testo);
+
+        //creo la scena (quello dentro la finestra) con le dimensioni
+        Scene scena = new Scene(root, 500, 800);
+
+        //configurazione dello stage
+        stagePrimaria.setTitle("DEG RACING");
+        stagePrimaria.setScene(scena);
+        stagePrimaria.show();
+    }
+
+
+    public static void main(String[] args) {
+        launch(args);
     }
 }
