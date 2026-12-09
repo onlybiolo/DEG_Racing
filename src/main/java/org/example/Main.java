@@ -1,11 +1,16 @@
 package org.example;
 
+import javafx.animation.AnimationTimer;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 import javafx.scene.control.Label;
+
+import java.awt.*;
+import java.awt.event.KeyEvent;
 
 import static javafx.application.Application.launch;
 
@@ -18,6 +23,13 @@ public class Main extends Application {
 
         Button pulsanteEsci = new Button("sexchamber di Lovison!!!"); // creo il pulsante
 
+        //Panel!!
+        Pane panel = new Pane();
+        panel.setStyle("-fx-background-color: #FF0000");
+        panel.setTranslateY(100);
+        panel.setPrefSize(50,50);
+        panel.setMaxSize(50,50);
+
         pulsanteEsci.setOnAction(event -> { //set on action e l'evento per fargli fare qualcosina (anche di losco)
             stagePrimaria.close();
                 });
@@ -25,10 +37,42 @@ public class Main extends Application {
 
 
         //poi creo il contenitore (layout)
-        StackPane root = new StackPane(testo, pulsanteEsci);
+        StackPane root = new StackPane(testo, pulsanteEsci, panel);
 
         //creo la scena (quello dentro la finestra) con le dimensioni
         Scene scena = new Scene(root);
+
+        //attacco il listener
+        IsKeyPressed.registraTasti(scena);
+
+        //inizio il gameloop che controlla 60 timers a second
+        AnimationTimer gameLoop = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                if (IsKeyPressed.iswPressed()) // ogni tasto ora puo gestire il movement!!!!
+                {
+                    panel.setTranslateY(panel.getTranslateY() - 5);
+                }
+                if (IsKeyPressed.isaPressed())
+                {
+                    panel.setTranslateX(panel.getTranslateX() - 5);
+                }
+                if (IsKeyPressed.issPressed())
+                {
+                    panel.setTranslateY(panel.getTranslateY() + 5);
+                }
+                if (IsKeyPressed.isdPressed())
+                {
+                    panel.setTranslateX(panel.getTranslateX() + 5);
+                }
+            }
+        };
+
+        //tolgo il focus dal button senno mi si rizza il capezzolo
+        pulsanteEsci.setFocusTraversable(false);
+
+        //starto il gamert
+        gameLoop.start();
 
         //configurazione dello stage
         stagePrimaria.setTitle("DEG RACING");
@@ -42,3 +86,4 @@ public class Main extends Application {
         launch(args);
     }
 }
+
